@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body style="background-color: #F5EBDF;">
+  <div class="container py-5">
+    <div class="card p-4 mx-auto shadow-sm" style="max-width: 500px; border-radius: 15px;">
+      <h2 class="text-center mb-1" style="color: #28334F;">Dental VR</h2>
+      <p class="text-center text-muted mb-4">Ticket de Cita</p>
+      <p><strong>Nombre:</strong> <span id="ticket-nombre"></span></p>
+      <p><strong>Teléfono:</strong> <span id="ticket-telefono"></span></p>
+      <p><strong>Fecha:</strong> <span id="ticket-fecha"></span></p>
+      <p><strong>Hora:</strong> <span id="ticket-horario"></span></p>
+      <p><strong>Tratamiento:</strong> <span id="ticket-tratamiento"></span></p>
+      <hr>
+      <p class="fs-5" style="color: #28334F;"><strong>Total:</strong> $<span id="ticket-precio"></span> MXN</p>
+      <div class="d-flex gap-2 mt-4">
+        <button type="button" id="btn-imprimir" class="btn btn-primary w-50">Imprimir ticket</button>
+        <a href="citas.html" class="btn btn-secondary w-50">Regresar</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const nombre = localStorage.getItem("nom");
+    const telefono = localStorage.getItem("fon");
+    const fecha = localStorage.getItem("fech");
+    const horario = localStorage.getItem("hr");
+    const tratamiento = localStorage.getItem("trt");
+    const precio = localStorage.getItem("precio");
+
+    document.getElementById("ticket-nombre").textContent = nombre;
+    document.getElementById("ticket-telefono").textContent = telefono;
+    document.getElementById("ticket-fecha").textContent = fecha;
+    document.getElementById("ticket-horario").textContent = horario;
+    document.getElementById("ticket-tratamiento").textContent = tratamiento;
+    document.getElementById("ticket-precio").textContent = precio;
+
+    document.getElementById("btn-imprimir").addEventListener("click", function () {
+      Swal.fire({
+        title: "Ticket listo",
+        text: "Tu ticket de cita en Dental VR se está preparando para imprimir.",
+        icon: "success"
+      });
+    });
+  </script>
+
+</body>
+</html>
