@@ -84,10 +84,18 @@
                         </div>
                     </div>
                     <div class="card mb-4">
-                        <div class="card-header"><img src="diente.png" class="img6">  Tratamientio</div>
+                        <div class="card-header"><img src="diente.png" class="img6">  Tratamiento</div>
                         <div class="card-body">
                             <div class="input-group">
-                                <input class="form-control" id="tratamiento" type="text" placeholder="Escriba el tratamiento..." aria-label="Escriba el tratamiento..." aria-describedby="button-search" />
+                                <select class="form-select" id="tratamiento">
+                                    <option value="">Selecciona un tratamiento...</option>
+                                    <option value="Limpieza dental">Limpieza dental</option>
+                                    <option value="Resinas">Resinas</option>
+                                    <option value="Blanqueamiento">Blanqueamiento</option>
+                                    <option value="Endodoncia">Endodoncia</option>
+                                    <option value="Extracciones">Extracciones</option>
+                                    <option value="Ortodoncia">Ortodoncia</option>
+                                </select>
                                 <button class="btn btn-primary" id="btn-tratamiento" type="button">Guardar!</button>
                             </div>
                         </div>
